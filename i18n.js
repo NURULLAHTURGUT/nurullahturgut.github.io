@@ -44,11 +44,13 @@
     lang: "Language",
 
     "hero.pill": "<b>2.0</b> Canvas, tasks, and an AI assistant that asks first",
-    "hero.title": "Notes that run code.",
-    "hero.lede": "Markbit is a free desktop app for Markdown notes, canvases, tasks, and code blocks that run with the toolchains you already have. Your library stays in a folder on your computer.",
+    "hero.title": "The open-source home for your notes.",
+    "hero.lede": "Markbit brings what you like about Notion and Obsidian into one free desktop app: Markdown notes, canvases, tasks, calendars, an AI assistant, and code that runs. Everything stays in a folder you own.",
     "hero.source": "View source on GitHub",
-    "hero.license": "Open source under Apache 2.0.",
-    "hero.free": "Free for Windows, macOS, and Linux.",
+    "trust.oss": "Free and open source",
+    "trust.noacct": "No account needed",
+    "trust.star": "Star on GitHub",
+    "trust.stars": "{n} stars on GitHub",
     video: "Markbit demo: opening a note, checking off a task and linking a note, running a Python block, editing a canvas diagram, and asking the AI assistant to summarize open tasks",
     "video.pause": "Pause demo video",
     "video.play": "Play demo video",
@@ -218,7 +220,7 @@
   // content (sample notes, code, logos) that stays as it is in every language.
   const UNITS = [
     ".sr-only", ".nav-links a", ".nav .btn-sm", ".pill-news", "h1", "h2", "h3", "h4", "p", "summary",
-    ".hero-ctas .btn-ghost", ".dl-label", ".hero-note span", ".chapter > span", ".tour-tab strong", ".tour-tab .desc",
+    ".hero-ctas .btn-ghost", ".dl-label", ".hero-trust span", ".chapter > span", ".tour-tab strong", ".tour-tab .desc",
     "#mode-switch button", ".sends b", ".sends span", ".facts strong", ".facts span", ".dl small",
     ".footer li a", ".footer-bottom span",
   ].join(",");

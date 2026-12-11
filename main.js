@@ -419,6 +419,8 @@
         el.textContent = `★ ${txt}`;
         el.setAttribute("aria-label", `${n} stars`);
       });
+      // The hero only quotes the count once it is large enough to mean something.
+      if (n >= 100) $$("[data-star-line]").forEach((el) => (el.textContent = tx("{n} stars on GitHub").replace("{n}", txt)));
     })
     .catch(() => {});
 
