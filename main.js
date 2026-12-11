@@ -509,44 +509,57 @@
     },
   };
 
+  const metaHtml = (key) =>
+    `<div class="out-meta"><span class="ok">● Exit 0</span><span>${outputs[key].ms} ms</span><span>${key === "py" ? "python 3.13" : "SQLite, shared with this note"}</span></div>`;
+  const tableHtml = (rows) =>
+    `<table><thead><tr>${rows[0].map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows
+      .slice(1)
+      .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+      .join("")}</tbody></table>`;
+
+  // Each output area holds an invisible copy of its finished result, so the card
+  // has its final height from the start and nothing below it moves while it types.
+  Object.keys(outputs).forEach((key) => {
+    const inner = $(`[data-out="${key}"] .out-inner`);
+    if (!inner) return;
+    const o = outputs[key];
+    const full = metaHtml(key) + (o.lines ? `<div>${o.lines.join("\n")}</div>` : tableHtml(o.table));
+    inner.innerHTML = `<div class="out-ghost" aria-hidden="true">${full}</div><div class="out-live"></div>`;
+  });
+
   const runBlock = async (key) => {
     const btn = $(`[data-run="${key}"]`);
-    const out = $(`[data-out="${key}"]`);
-    const inner = $(".out-inner", out);
+    const live = $(`[data-out="${key}"] .out-live`);
     if (btn.disabled) return;
     btn.disabled = true;
     btn.lastChild.textContent = "Running";
-    inner.innerHTML = "";
-    out.classList.add("show");
+    live.innerHTML = "";
+    live.classList.remove("done");
     const o = outputs[key];
-    const meta = `<div class="out-meta"><span class="ok">● Exit 0</span><span>${o.ms} ms</span><span>${key === "py" ? "python 3.13" : "SQLite, shared with this note"}</span></div>`;
     await sleep(reduced ? 0 : 380);
 
     if (o.lines) {
-      inner.innerHTML = meta;
+      live.innerHTML = metaHtml(key);
       const pre = document.createElement("div");
       pre.className = "cursor";
-      inner.appendChild(pre);
-      for (const line of o.lines) {
+      live.appendChild(pre);
+      for (const [i, line] of o.lines.entries()) {
+        if (i) pre.textContent += "\n";
         if (reduced) {
-          pre.textContent += line + "\n";
+          pre.textContent += line;
           continue;
         }
         for (const ch of line) {
           pre.textContent += ch;
           await sleep(ch === "█" ? 22 : 14);
         }
-        pre.textContent += "\n";
         await sleep(90);
       }
       pre.classList.remove("cursor");
     } else {
-      const [head, ...rows] = o.table;
-      inner.innerHTML =
-        meta +
-        `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody></tbody></table>`;
-      const tb = $("tbody", inner);
-      for (const r of rows) {
+      live.innerHTML = metaHtml(key) + tableHtml([o.table[0]]);
+      const tb = $("tbody", live);
+      for (const r of o.table.slice(1)) {
         await sleep(reduced ? 0 : 140);
         tb.insertAdjacentHTML("beforeend", `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`);
       }

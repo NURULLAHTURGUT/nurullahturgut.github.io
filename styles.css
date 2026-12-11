@@ -1545,20 +1545,6 @@ p {
 .tok-f { color: #82aaff; }
 .tok-c { color: #6b7089; font-style: italic; }
 
-.out {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--ease);
-}
-
-.out.show {
-  grid-template-rows: 1fr;
-}
-
-.out > div {
-  overflow: hidden;
-}
-
 .out-inner {
   border-top: 1px dashed rgba(255, 255, 255, 0.1);
   padding: 12px 16px 14px;
@@ -1566,6 +1552,21 @@ p {
   color: #c9d4ff;
   white-space: pre;
   overflow-x: auto;
+}
+
+/* The invisible finished result sets the height; the live run types on top of it. */
+.out-inner {
+  position: relative;
+}
+
+.out-ghost {
+  visibility: hidden;
+}
+
+.out-live {
+  position: absolute;
+  inset: 12px 16px 14px;
+  overflow: hidden;
 }
 
 .out-meta {
